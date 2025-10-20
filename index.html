@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<!--
+  Modern Chat Application
+  Author: [Your Name]
+  Description: Real-time chat app with rooms, users, and WebSocket backend.
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Chat Application</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<!-- Main app body -->
+<body role="application">
+    <!-- Login Screen -->
+    <div id="login-screen" class="login-container" role="main" aria-labelledby="login-title">
+        <div class="login-box">
+            <h2 id="login-title"><i class="fas fa-comments" aria-hidden="true"></i> Join Chat</h2>
+            <input type="text" id="username-input" placeholder="Enter your username" maxlength="20" aria-label="Username" autocomplete="username">
+            <button id="join-btn" onclick="joinChat()" aria-label="Join chat">Join Chat</button>
+            <div id="login-error" class="error-message"></div>
+        </div>
+    </div>
+
+    <!-- Main Chat Interface -->
+    <div id="chat-interface" class="chat-container" style="display: none;" role="main">
+        <!-- Sidebar -->
+        <div class="sidebar" role="navigation" aria-label="Sidebar">
+            <div class="user-info">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-details">
+                    <span id="current-username"></span>
+                    <span class="user-status">Online</span>
+                </div>
+            </div>
+
+            <div class="rooms-section" aria-label="Chat Rooms" role="region">
+                <div class="section-header">
+                    <h3>Chat Rooms</h3>
+                    <button id="create-room-btn" onclick="showCreateRoom()">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+                <div id="rooms-list" class="rooms-list">
+                    <!-- Rooms will be populated here -->
+                </div>
+            </div>
+
+            <div class="online-users" aria-label="Online Users" role="region">
+                <h4>Online Users</h4>
+                <div id="users-list" class="users-list">
+                    <!-- Online users will be shown here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Area -->
+        <div class="chat-area" role="region" aria-label="Chat Area">
+            <div class="chat-header">
+                <h3 id="current-room-name">Select a room to start chatting</h3>
+                <div class="chat-actions">
+                    <button onclick="toggleUsersList()" class="action-btn">
+                        <i class="fas fa-users"></i>
+                    </button>
+                    <button onclick="leaveChat()" class="action-btn leave-btn">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="messages-container" class="messages-container">
+                <!-- Messages will be displayed here -->
+            </div>
+
+            <div class="message-input-container">
+                <div class="formatting-tools">
+                    <button onclick="formatText('bold')" class="format-btn" title="Bold">
+                        <i class="fas fa-bold"></i>
+                    </button>
+                    <button onclick="formatText('italic')" class="format-btn" title="Italic">
+                        <i class="fas fa-italic"></i>
+                    </button>
+                    <button onclick="insertEmoji('😊')" class="format-btn" title="Emoji">
+                        <i class="fas fa-smile"></i>
+                    </button>
+                </div>
+                <div class="input-row">
+                    <input type="text" id="message-input" placeholder="Type your message..." maxlength="500" disabled aria-label="Message input">
+                    <button id="send-btn" onclick="sendMessage()" disabled aria-label="Send message">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Room Modal -->
+    <div id="create-room-modal" class="modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="create-room-title">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="create-room-title">Create New Room</h3>
+                <button onclick="closeCreateRoom()" class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="room-name-input" placeholder="Enter room name" maxlength="30">
+                <button onclick="createRoom()" class="create-btn">Create Room</button>
+                <div id="room-error" class="error-message"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification" style="display: none;">
+        <div class="notification-content">
+            <span id="notification-message"></span>
+            <button onclick="closeNotification()" class="notification-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
